@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Application</title>
+</head>
+<body>
+
+<h1>Edit Application</h1>
+
+<form method="POST">
+
+    <label>Company</label><br>
+    <input type="text" name="company" value="{{ application.company }}" required>
+
+    <br><br>
+
+    <label>Position</label><br>
+    <input type="text" name="position" value="{{ application.position }}" required>
+
+    <br><br>
+
+    <label>Status</label><br>
+    <select name="status">
+
+        <option value="Applied"
+            {% if application.status == 'Applied' %}selected{% endif %}>
+            Applied
+        </option>
+
+        <option value="Interview"
+            {% if application.status == 'Interview' %}selected{% endif %}>
+            Interview
+        </option>
+
+        <option value="Accepted"
+            {% if application.status == 'Accepted' %}selected{% endif %}>
+            Accepted
+        </option>
+
+        <option value="Rejected"
+            {% if application.status == 'Rejected' %}selected{% endif %}>
+            Rejected
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">Back</a>
+
+</body>
+</html>

@@ -15,14 +15,25 @@ class Application(db.Model):
     position = db.Column(db.String(100), nullable=False)
     status = db.Column(db.String(50), default="Applied")
 
-    def __repr__(self):
-        return f"<Application {self.company}>"
-
 
 @app.route("/")
 def home():
+
     applications = Application.query.all()
-    return render_template("index.html", applications=applications)
+
+    total = len(applications)
+    interviews = len([a for a in applications if a.status == "Interview"])
+    accepted = len([a for a in applications if a.status == "Accepted"])
+    rejected = len([a for a in applications if a.status == "Rejected"])
+
+    return render_template(
+        "index.html",
+        applications=applications,
+        total=total,
+        interviews=interviews,
+        accepted=accepted,
+        rejected=rejected
+    )
 
 
 @app.route("/add", methods=["GET", "POST"])
@@ -30,15 +41,12 @@ def add_application():
 
     if request.method == "POST":
 
-        company = request.form["company"]
-        position = request.form["position"]
-
-        new_application = Application(
-            company=company,
-            position=position
+        application = Application(
+            company=request.form["company"],
+            position=request.form["position"]
         )
 
-        db.session.add(new_application)
+        db.session.add(application)
         db.session.commit()
 
         return redirect("/")
@@ -46,7 +54,40 @@ def add_application():
     return render_template("add_application.html")
 
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit_application(id):
+
+    application = Application.query.get_or_404(id)
+
+    if request.method == "POST":
+
+        application.company = request.form["company"]
+        application.position = request.form["position"]
+        application.status = request.form["status"]
+
+        db.session.commit()
+
+        return redirect("/")
+
+    return render_template(
+        "edit_application.html",
+        application=application
+    )
+
+
+@app.route("/delete/<int:id>")
+def delete_application(id):
+
+    application = Application.query.get_or_404(id)
+
+    db.session.delete(application)
+    db.session.commit()
+
+    return redirect("/")
+
+
 if __name__ == "__main__":
+
     with app.app_context():
         db.create_all()
 
