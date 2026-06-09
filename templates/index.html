@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Tracker</title>
+</head>
+<body>
+
+    <h1>Job Application Tracker</h1>
+
+    <a href="/add">Add New Application</a>
+
+    <hr>
+
+    <h2>Applications</h2>
+
+    {% if applications %}
+        <ul>
+        {% for app in applications %}
+            <li>
+                {{ app.company }} - {{ app.position }} - {{ app.status }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applications found.</p>
+    {% endif %}
+
+</body>
+</html>
